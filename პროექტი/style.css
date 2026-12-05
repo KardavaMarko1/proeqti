@@ -1,0 +1,380 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: RobotoCondensed;
+}
+
+@font-face {
+    font-family: 'RobotoCondensed';
+    src: url(fonts/RobotoCondensed-VariableFont_wght.ttf);
+}
+
+html, body {
+    overflow-x: hidden;
+}
+
+body {
+    background-color: #EDEAE6;
+}
+
+nav {
+    background-color: rgba(0, 0, 0, 0.562);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    position: fixed;
+    width: 100%;
+    z-index: 999;
+
+    .sitename {
+        color: white;
+        text-decoration: none;
+        font-size: 40px;
+        margin-left: 60px;
+        font-weight: bold;
+    }
+
+    ul {
+        display: flex;
+        gap: 20px;
+        list-style: none;
+        font-size: 20px;
+        font-weight: bold;
+        margin-right: 20px;
+
+        a {
+            color: white;
+            text-decoration: none;
+        }
+    }
+}
+
+section {
+    background-image: url(assets/maincar1.avif);
+    background-size: cover;
+    height: 900px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: loadinganim 1.8s cubic-bezier(.77, 0, .18, 1) forwards;
+
+    .titleText {
+        color: white;
+        text-align: center;
+        margin-bottom: 220px;
+
+        h1 {
+            font-size: 100px;
+            background-color: rgba(6, 6, 6, 0.626);
+            border-radius: 50px;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        }
+
+        p {
+            font-size: 16px;
+        }
+
+        button {
+            padding: 15px 80px;
+            border: none;
+            border-radius: 50px;
+            margin-top: 200px;
+            cursor: pointer;
+
+            a {
+                color: black;
+                text-decoration: none;
+                font-size: 20px;
+                font-weight: bold;
+            }
+        }
+    }
+}
+
+@keyframes loadinganim {
+    0% {
+        clip-path: inset(0 100% 0 0);
+        transform: scale(1.15);
+    }
+
+    100% {
+        clip-path: inset(0 0 0 0);
+        transform: scale(1);
+    }
+}
+
+.bestdeals {
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    h2 {
+        font-size: 80px;
+        font-weight: 400;
+    }
+
+    .description {
+        margin-right: 100px;
+        margin-top: 80px;
+
+        button {
+            background-color: orange;
+            padding: 15px 80px;
+            border: none;
+            border-radius: 50px;
+            margin-top: 50px;
+            cursor: pointer;
+
+            a {
+                color: black;
+                text-decoration: none;
+                font-size: 20px;
+                font-weight: bold;
+            }
+        }
+    }
+}
+
+.carcardcontainer {
+    padding: 20px;
+    margin-top: 50px;
+    display: grid;
+    grid-template-columns: repeat(2, 700px);
+    gap: 30px;
+}
+
+
+.carcard {
+    width: 700px;
+    height: 920px;
+    background-color: white;
+    cursor: pointer;
+
+    img {
+        object-fit: cover;
+        width: 700px;
+        height: 800px;
+        cursor: pointer;
+        transition: transform 0.5s ease;
+    }
+}
+
+.carimg {
+    width: 100%;
+    height: 800px;
+    overflow: hidden;
+    position: relative;
+}
+
+.carname {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+
+    h3 {
+        font-size: 25px;
+        font-weight: 400;
+    }
+}
+
+.cardesc {
+    margin-left: 20px;
+    font-size: 10;
+    font-weight: 400;
+}
+
+.carcard img:hover {
+    overflow: hidden;
+    transform: scale(1.1);
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button:hover {
+    text-decoration: underline;
+}
+
+#menuIcon {
+    display: none;
+}
+
+/* Media */
+@media (max-width: 850px) {
+
+    /* Navbar */
+    nav {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 15px 20px;
+    }
+
+    nav .sitename {
+        font-size: 24px;
+        margin-left: 0;
+    }
+
+    /* Burgerbar */
+    #menuIcon {
+        display: block;
+        color: white;
+        font-size: 26px;
+        cursor: pointer;
+    }
+
+    /* Links */
+    nav ul {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+
+        transition: max-height 0.5s ease,
+                    opacity 0.4s ease,
+                    padding 0.4s ease;
+    }
+
+    /* Animation */
+    nav ul.show {
+        max-height: 250px;
+        opacity: 1;
+        padding: 20px 0;
+    }
+
+
+    /* Section */
+    section {
+        height: 600px;
+        background-position: center;
+        background-size: cover;
+    }
+
+    section .titleText {
+        width: 95%;
+        margin-bottom: 30px;
+    }
+
+    section .titleText h1 {
+        font-size: 38px;
+        border-radius: 20px;
+    }
+
+    section .titleText p {
+        font-size: 12px;
+        margin-top: 10px;
+    }
+
+    section .titleText button {
+        padding: 12px 25px;
+        margin-top: 90px;
+    }
+
+    section .titleText button a {
+        font-size: 15px;
+    }
+
+
+    /* Buttons */
+    .bestdeals {
+        padding: 15px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .bestdeals h2 {
+        font-size: 42px;
+    }
+
+    .bestdeals .description {
+        margin: 0;
+        width: 100%;
+    }
+
+    .bestdeals .description p {
+        font-size: 13px;
+    }
+
+    .bestdeals .description br {
+        display: none;
+    }
+
+    .bestdeals .description button {
+        padding: 12px 25px;
+        margin-top: 25px;
+    }
+
+    .bestdeals .description button a {
+        font-size: 15px;
+    }
+
+
+    /* Car Cards */
+    .carcardcontainer {
+        padding: 12px;
+        margin-top: 20px;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .carcard {
+        width: 100%;
+        height: auto;
+    }
+
+    .carimg {
+        width: 100%;
+        height: 280px;
+    }
+
+    .carcard img {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+    }
+
+    .carname {
+        padding: 12px;
+    }
+
+    .carname h3 {
+        font-size: 18px;
+    }
+
+    .cardesc {
+        margin: 0 12px 15px;
+        font-size: 13px;
+    }
+
+
+    /* All Deals Button */
+    .buttoncontainer {
+        width: 100%;
+    }
+
+    .alldeals {
+        padding: 12px 25px;
+        margin-top: 35px;
+    }
+
+    .alldeals a {
+        font-size: 15px;
+    }
+}

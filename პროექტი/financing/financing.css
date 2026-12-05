@@ -1,0 +1,332 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: RobotoCondensed;
+}
+
+@font-face {
+    font-family: 'RobotoCondensed';
+    src: url(../fonts/RobotoCondensed-VariableFont_wght.ttf);
+}
+
+body {
+    background-color: #EDEAE6;
+}
+
+nav {
+    background-color: rgba(0, 0, 0, 0.562);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    position: fixed;
+    width: 100%;
+    z-index: 999;
+
+    .sitename {
+        color: white;
+        text-decoration: none;
+        font-size: 40px;
+        margin-left: 60px;
+        font-weight: bold;
+    }
+
+    ul {
+        display: flex;
+        gap: 20px;
+        list-style: none;
+        font-size: 20px;
+        font-weight: bold;
+        margin-right: 20px;
+
+        a {
+            color: white;
+            text-decoration: none;
+        }
+    }
+}
+
+section {
+    background-image: url(../assets/financingmainphoto.avif);
+    background-size: cover;
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: loadinganim 1.2s cubic-bezier(.16, 1, .3, 1);
+
+    .titleText {
+        color: white;
+        text-align: center;
+
+        h1 {
+            font-size: 100px;
+            background-color: rgba(0, 0, 0, 0.573);
+            border-radius: 50px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        p {
+            font-size: 16px;
+        }
+
+    }
+}
+
+@keyframes loadinganim {
+    0% {
+        transform: translateY(120px) scale(.96);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.cardcontainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 50px;
+}
+
+.benefitcard {
+    width: 400px;
+    height: 350px;
+    padding: 25px;
+    align-items: center;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    i {
+        margin-right: 300px;
+        margin-bottom: 50px;
+        font-size: 30px;
+        background-color: #EDEAE6;
+        border-radius: 10px;
+        width: 50px;
+        height: 50px;
+    }
+
+    .fa-regular {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .fa-solid {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    h2 {
+        font-size: 32px;
+        font-weight: 400;
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 20px;
+    }
+}
+
+.loan {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    margin-top: 50px;
+
+    h2 {
+        font-size: 100px;
+        font-weight: 300;
+        margin-right: 400px;
+    }
+
+    img {
+        width: 500px;
+        height: 400px;
+        object-fit: cover;
+    }
+}
+
+.desc {
+    margin-left: 800px;
+    margin-top: 100px;
+
+    .bottomdesc {
+        margin-top: 20px;
+    }
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+#menuIcon {
+    display: none;
+}
+
+/* Media */
+@media (max-width: 850px) {
+
+    /* Navbar */
+    nav {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 15px 20px;
+    }
+
+    nav .sitename {
+        font-size: 24px;
+        margin-left: 0;
+    }
+
+    /* Burgerbar */
+    #menuIcon {
+        display: block;
+        color: white;
+        font-size: 26px;
+        cursor: pointer;
+    }
+
+    /* Links */
+    nav ul {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+
+        transition: max-height 0.5s ease,
+                    opacity 0.4s ease,
+                    padding 0.4s ease;
+    }
+
+    nav ul.show {
+        max-height: 250px;
+        opacity: 1;
+        padding: 20px 0;
+    }
+
+
+    /* Section */
+    section {
+        height: 450px;
+        background-position: center;
+        background-size: cover;
+    }
+
+    section .titleText {
+        width: 95%;
+        padding: 10px;
+    }
+
+    section .titleText h1 {
+        font-size: 38px;
+        border-radius: 20px;
+    }
+
+    section .titleText p {
+        font-size: 12px;
+        margin-top: 10px;
+    }
+
+
+    /* Benefits */
+    .cardcontainer {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        margin-top: 30px;
+        padding: 0 15px;
+    }
+
+    .benefitcard {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+        min-height: 250px;
+        padding: 25px 20px;
+        align-items: flex-start;
+    }
+
+    .benefitcard i {
+        margin-right: 0;
+        margin-bottom: 25px;
+        font-size: 25px;
+        width: 45px;
+        height: 45px;
+    }
+
+    .benefitcard h2 {
+        font-size: 27px;
+        margin-bottom: 15px;
+    }
+
+    .benefitcard p {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .benefitcard p br {
+        display: none;
+    }
+
+
+    /* Loan */
+    .loan {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+        padding: 15px;
+        margin-top: 35px;
+    }
+
+    .loan img {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+    }
+
+    .loan h2 {
+        font-size: 55px;
+        margin-right: 0;
+    }
+
+
+    /* Desc */
+    .desc {
+        margin: 30px 15px 40px;
+    }
+
+    .desc .topdesc,
+    .desc .bottomdesc {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .desc p br {
+        display: none;
+    }
+
+    .desc .bottomdesc {
+        margin-top: 20px;
+    }
+}

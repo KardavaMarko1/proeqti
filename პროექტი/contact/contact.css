@@ -1,0 +1,338 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: RobotoCondensed;
+}
+
+@font-face {
+    font-family: 'RobotoCondensed';
+    src: url(../fonts/RobotoCondensed-VariableFont_wght.ttf);
+}
+
+html, body {
+    overflow-x: hidden;
+}
+
+body {
+    background-color: #EDEAE6;
+}
+
+nav {
+    background-color: rgba(0, 0, 0, 0.562);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    position: fixed;
+    width: 100%;
+    z-index: 999;
+
+    .sitename {
+        color: white;
+        text-decoration: none;
+        font-size: 40px;
+        margin-left: 60px;
+        font-weight: bold;
+    }
+
+    ul {
+        display: flex;
+        gap: 20px;
+        list-style: none;
+        font-size: 20px;
+        font-weight: bold;
+        margin-right: 20px;
+
+        a {
+            color: white;
+            text-decoration: none;
+        }
+    }
+}
+
+section {
+    background-image: url(../assets/contactbanner.avif);
+    background-size: cover;
+    height: 900px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: loadinganim 1.5s cubic-bezier(.76, 0, .24, 1) forwards;
+
+    .titleText {
+        color: rgb(255, 255, 255);
+        text-align: center;
+        margin-bottom: 220px;
+
+        h1 {
+            font-size: 100px;
+            background-color: rgba(0, 0, 0, 0.405);
+            border-radius: 30px;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+
+        button {
+            margin-top: 80px;
+            color: white;
+            background-color: rgba(0, 0, 0, 0.648);
+            font-size: 20px;
+            padding: 20px;
+            width: 80px;
+            height: 80px;
+            border: 1px solid gray;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+    }
+}
+
+@keyframes loadinganim {
+    0% {
+        clip-path: polygon(
+            0 0,
+            0 0,
+            0 100%,
+            0 100%
+        );
+        transform: scale(1.08);
+    }
+
+    100% {
+        clip-path: polygon(
+            0 0,
+            100% 0,
+            100% 100%,
+            0 100%
+        );
+        transform: scale(1);
+    }
+}
+
+.bottomsection {
+    background-color: rgb(29, 29, 29);
+    color: white;
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+
+    .left {
+        width: 50%;
+    }
+
+    .left h2 {
+        padding: 20px;
+        font-size: 60px;
+        font-weight: 400;
+    }
+
+    .left .info {
+        color: orangered;
+        padding: 20px;
+        margin-top: 300px;
+    }
+
+    .left p {
+        padding: 20px;
+    }
+
+    .left h3 {
+        padding: 20px;
+    }
+
+    iframe {
+        padding: 30px 20px;
+        width: 800px;
+        height: 800px;
+    }
+}
+
+.maincontent {
+    display: flex;
+    flex-direction: row;
+}
+
+.bottomtext {
+    text-align: center;
+    margin-top: 100px;
+
+    h2 {
+        font-weight: 400;
+    }
+
+    .icons {
+        color: gray;
+        padding: 20px;
+        font-size: 30px;
+        cursor: pointer;
+    }
+
+    h1 {
+        font-size: 100px;
+        font-weight: 400;
+        margin-top: 100px;
+    }
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+#menuIcon {
+    display: none;
+}
+
+/* Media */
+@media (max-width: 850px) {
+
+    /* Navbar */
+    nav {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 15px 20px;
+    }
+
+    nav .sitename {
+        font-size: 24px;
+        margin-left: 0;
+    }
+
+    /* Burgerbar */
+    #menuIcon {
+        display: block;
+        color: white;
+        font-size: 26px;
+        cursor: pointer;
+    }
+
+    /* Links */
+    nav ul {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+
+        transition: max-height 0.5s ease,
+                    opacity 0.4s ease,
+                    padding 0.4s ease;
+    }
+
+    nav ul.show {
+        max-height: 250px;
+        opacity: 1;
+        padding: 20px 0;
+    }
+
+
+    /* Section */
+    section {
+        height: 600px;
+        background-position: center;
+        background-size: cover;
+    }
+
+    section .titleText {
+        width: 95%;
+        margin-bottom: 80px;
+        padding: 10px;
+    }
+
+    section .titleText h1 {
+        font-size: 38px;
+        border-radius: 20px;
+    }
+
+    section .titleText button {
+        width: 60px;
+        height: 60px;
+        padding: 10px;
+        font-size: 18px;
+        margin-top: 50px;
+    }
+
+
+    /* Bottom */
+    .bottomsection {
+        margin-top: 15px;
+        width: 100%;
+    }
+
+
+    /* Main */
+    .maincontent {
+        flex-direction: column;
+        width: 100%;
+    }
+
+
+    /* Left */
+    .bottomsection .left {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .bottomsection .left h2 {
+        padding: 10px;
+        font-size: 38px;
+    }
+
+    .bottomsection .left .info {
+        padding: 10px;
+        margin-top: 35px;
+        font-size: 15px;
+    }
+
+    .bottomsection .left p {
+        padding: 10px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .bottomsection .left h3 {
+        padding: 10px;
+        font-size: 20px;
+        line-height: 1.5;
+    }
+
+
+    /* Map */
+    .bottomsection iframe {
+        display: block;
+        width: 100%;
+        height: 350px;
+        padding: 10px;
+        border: 0;
+    }
+
+
+    /* Footer*/
+    .bottomtext {
+        margin-top: 50px;
+        padding: 15px;
+    }
+
+    .bottomtext h2 {
+        font-size: 24px;
+    }
+
+    .bottomtext .icons {
+        padding: 15px;
+        font-size: 25px;
+    }
+
+    .bottomtext h1 {
+        font-size: 45px;
+        margin-top: 50px;
+        padding-bottom: 20px;
+    }
+}

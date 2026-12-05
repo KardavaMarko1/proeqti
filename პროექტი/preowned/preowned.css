@@ -1,0 +1,330 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: RobotoCondensed;
+}
+
+@font-face {
+    font-family: 'RobotoCondensed';
+    src: url(../fonts/RobotoCondensed-VariableFont_wght.ttf);
+}
+
+html, body {
+    overflow-x: hidden;
+}
+
+body {
+    background-color: #EDEAE6;
+}
+
+nav {
+    background-color: rgba(0, 0, 0, 0.562);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    position: fixed;
+    width: 100%;
+    z-index: 999;
+
+    .sitename {
+        color: white;
+        text-decoration: none;
+        font-size: 40px;
+        margin-left: 60px;
+        font-weight: bold;
+    }
+
+    ul {
+        display: flex;
+        gap: 20px;
+        list-style: none;
+        font-size: 20px;
+        font-weight: bold;
+        margin-right: 20px;
+
+        a {
+            color: white;
+            text-decoration: none;
+        }
+    }
+}
+
+section {
+    background-image: url(../assets/preownedmaincar.webp);
+    background-size: cover;
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: loadinganim 1.3s ease-out;
+
+    .titleText {
+        color: white;
+        text-align: center;
+
+        h1 {
+            font-size: 100px;
+            background-color: rgba(0, 0, 0, 0.559);
+            border-radius: 50px;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+        }
+
+        p {
+            font-size: 16px;
+        }
+
+    }
+}
+
+@keyframes loadinganim {
+    0% {
+        clip-path: inset(0 50% 0 50%);
+        transform: scale(1.08);
+    }
+    100% {
+        clip-path: inset(0 0 0 0);
+        transform: scale(1);
+    }
+}
+
+.superdeals {
+    margin-top: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 70px;
+
+    h2 {
+        font-size: 80px;
+        font-weight: 400;
+    }
+
+    p {
+        margin-right: 100px;
+        font-size: 20px;
+    }
+}
+
+.carcardcontainer {
+    padding: 20px;
+    margin-top: 50px;
+    display: grid;
+    grid-template-columns: repeat(2, 700px);
+    gap: 30px;
+}
+
+
+.carcard {
+    width: 700px;
+    height: 920px;
+    background-color: white;
+    cursor: pointer;
+
+    img {
+        object-fit: cover;
+        width: 700px;
+        height: 800px;
+        cursor: pointer;
+        transition: transform 0.5s ease;
+    }
+}
+
+.carimg {
+    width: 100%;
+    height: 800px;
+    overflow: hidden;
+    position: relative;
+}
+
+.carname {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+
+    h3 {
+        font-size: 25px;
+        font-weight: 400;
+    }
+}
+
+.cardesc {
+    margin-left: 20px;
+    font-size: 10;
+    font-weight: 400;
+}
+
+.carcard img:hover {
+    overflow: hidden;
+    transform: scale(1.1);
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button:hover {
+    text-decoration: underline;
+}
+
+#menuIcon {
+    display: none;
+}
+
+/* Media */
+@media (max-width: 850px) {
+
+    /* Navbar */
+    nav {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 15px 20px;
+    }
+
+    nav .sitename {
+        font-size: 24px;
+        margin-left: 0;
+    }
+
+    /* Burgerbar */
+    #menuIcon {
+        display: block;
+        color: white;
+        font-size: 26px;
+        cursor: pointer;
+    }
+
+    /* Links */
+    nav ul {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+
+        transition: max-height 0.5s ease,
+                    opacity 0.4s ease,
+                    padding 0.4s ease;
+    }
+
+    nav ul.show {
+        max-height: 250px;
+        opacity: 1;
+        padding: 20px 0;
+    }
+
+
+    /* Section */
+    section {
+        height: 450px;
+        background-position: center;
+        background-size: cover;
+    }
+
+    section .titleText {
+        width: 95%;
+        padding: 10px;
+    }
+
+    section .titleText h1 {
+        font-size: 45px;
+        border-radius: 25px;
+    }
+
+    section .titleText p {
+        font-size: 12px;
+        margin-top: 10px;
+    }
+
+    section .titleText p br {
+        display: none;
+    }
+
+
+    /* Super deals */
+    .superdeals {
+        margin-top: 20px;
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .superdeals h2 {
+        font-size: 42px;
+    }
+
+    .superdeals p {
+        margin-right: 0;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .superdeals p br {
+        display: none;
+    }
+
+
+    /* Car card */
+    .carcardcontainer {
+        padding: 12px;
+        margin-top: 20px;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .carcard {
+        width: 100%;
+        height: auto;
+    }
+
+    .carimg {
+        width: 100%;
+        height: 280px;
+    }
+
+    .carcard img {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+    }
+
+    .carname {
+        padding: 12px;
+    }
+
+    .carname h3 {
+        font-size: 18px;
+    }
+
+    .cardesc {
+        margin: 0 12px 15px;
+        font-size: 13px;
+    }
+
+
+    /* Financing Button*/
+    .buttoncontainer {
+        width: 100%;
+    }
+
+    .getfinancing {
+        padding: 12px 30px;
+        margin-top: 35px;
+    }
+
+    .getfinancing a {
+        font-size: 15px;
+    }
+}

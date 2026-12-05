@@ -1,0 +1,365 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: RobotoCondensed;
+}
+
+@font-face {
+    font-family: 'RobotoCondensed';
+    src: url(../fonts/RobotoCondensed-VariableFont_wght.ttf);
+}
+
+html, body {
+    overflow-x: hidden;
+}
+
+body {
+    background-color: black;
+    color: white;
+}
+
+nav {
+    background-color: rgba(202, 202, 202, 0.059);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    position: fixed;
+    width: 100%;
+    z-index: 999;
+
+    .sitename {
+        color: white;
+        text-decoration: none;
+        font-size: 40px;
+        margin-left: 60px;
+        font-weight: bold;
+    }
+
+    ul {
+        display: flex;
+        gap: 20px;
+        list-style: none;
+        font-size: 20px;
+        font-weight: bold;
+        margin-right: 20px;
+
+        a {
+            color: white;
+            text-decoration: none;
+        }
+    }
+}
+
+
+main {
+    background-image: url(../assets/newarrivalsmainbg.jpg);
+    background-attachment: fixed;
+    background-size: cover;
+    height: 900px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: loadinganim 2s ease-out forwards;
+
+    .titleText {
+        color: white;
+        text-align: center;
+        margin-bottom: 220px;
+
+        h1 {
+            font-size: 100px;
+            background-color: rgba(6, 6, 6, 0.626);
+            border-radius: 50px;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+
+        p {
+            font-size: 16px;
+        }
+
+    }
+}
+
+@keyframes loadinganim {
+    0% {
+        background-position: center 65%;
+        filter: brightness(0.3);
+    }
+
+    100% {
+        background-position: center 50%;
+        filter: brightness(1);
+    }
+}
+
+.featured {
+    background: #080808;
+    color: white;
+    padding: 70px 5%;
+    text-align: center;
+}
+
+.featured h2 {
+    font-size: 38px;
+}
+
+.featured p {
+    color: gray;
+}
+
+.carscontainer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.carcard {
+    background-color: #181818;
+    border: 1px solid #333;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.carcard:hover {
+    border-color: #117fda;
+}
+
+.carcard img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.carinfo {
+    padding: 20px;
+}
+
+.carinfo h4 {
+    color: #117fda;
+    font-size: 22px;
+}
+
+.carinfo button {
+    background-color: transparent;
+    color: white;
+    border: 1px solid #117fda;
+    padding: 12px 25px;
+    cursor: pointer;
+    border-radius: 50px;
+}
+
+.carinfo button:hover {
+    background-color: #117fda;
+    transition: 0.3s;
+}
+
+.carform {
+    background: #171717;
+    padding: 40px;
+    border-radius: 12px;
+    max-width: 650px;
+    margin: 50px auto;
+    border: 1px solid #333;
+}
+
+.titleh2 {
+    margin-top: 50px;
+}
+
+.titleh2, .titlep {
+    text-align: center;
+}
+
+.carform input, .carform select, .carform textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    background: #242424;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 6px;
+}
+
+.carform button {
+    width: 100%;
+    padding: 15px;
+    background: #c49a45;
+    color: black;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+#menuIcon {
+    display: none;
+}
+
+/* Media */
+@media (max-width: 850px) {
+
+    /* Navbar */
+    nav {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 15px 20px;
+    }
+
+    nav .sitename {
+        font-size: 24px;
+        margin-left: 0;
+    }
+
+    /* Burgerbar */
+    #menuIcon {
+        display: block;
+        color: white;
+        font-size: 26px;
+        cursor: pointer;
+    }
+
+    /* Links */
+    nav ul {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.5s ease,
+                    opacity 0.4s ease,
+                    padding 0.4s ease;
+    }
+
+    nav ul.show {
+        max-height: 300px;
+        opacity: 1;
+        padding: 20px 0;
+    }
+
+    /* Main Section */
+    main {
+        height: 600px;
+        background-position: center;
+        background-size: cover;
+        background-attachment: scroll;
+    }
+
+    main .titleText {
+        width: 95%;
+        margin-bottom: 30px;
+    }
+
+    main .titleText h1 {
+        font-size: 38px;
+        border-radius: 20px;
+    }
+
+    main .titleText p {
+        font-size: 12px;
+        margin-top: 10px;
+    }
+
+    /* Featured Cars */
+    .featured {
+        height: auto;
+        padding: 35px 12px;
+    }
+
+    .featured h2 {
+        font-size: 32px;
+    }
+
+    /* Car Cards */
+    .carscontainer {
+        padding: 12px;
+        margin-top: 20px;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .carcard {
+        width: 100%;
+        height: auto;
+    }
+
+    .carcard img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+    }
+
+    .carinfo {
+        padding: 15px;
+    }
+
+    .carinfo h3 {
+        font-size: 20px;
+    }
+
+    .carinfo p {
+        font-size: 13px;
+    }
+
+    /* Form Section */
+    .carformsection {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 25px 15px;
+        margin-top: 0;
+    }
+
+    .titleh2 {
+        font-size: 28px;
+        margin-top: 20px;
+    }
+
+    .titlep {
+        font-size: 13px;
+        padding: 0 10px;
+    }
+
+    .carform {
+        width: 100%;
+        max-width: 100%;
+        padding: 25px 18px;
+        margin: 25px auto;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .carform input, .carform select, .carform textarea {
+        width: 100%;
+        margin: 0;
+        padding: 14px;
+        box-sizing: border-box;
+    }
+
+    .carform textarea {
+        min-height: 140px;
+    }
+
+    .carform button {
+        width: 100%;
+        padding: 15px;
+        margin: 0;
+    }
+}
